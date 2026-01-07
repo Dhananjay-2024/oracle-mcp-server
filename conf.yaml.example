@@ -1,0 +1,64 @@
+# Oracle MCP Server Configuration
+# Copy this file to conf.yaml and update with your settings
+
+# Database Configuration
+database:
+  # Connection string format: username/password@hostname:port/service_name
+  connection_string: system/password@localhost:1521/XEPDB1
+  
+  # Alternative: Individual connection parameters
+  # user: system
+  # password: password
+  # host: localhost
+  # port: 1521
+  # service_name: XEPDB1
+  
+  # Thick mode settings (requires Oracle Instant Client)
+  thick_mode: false
+  # thick_lib_dir: /path/to/instantclient
+  
+  # Connection pool settings
+  pool:
+    min: 1
+    max: 5
+    increment: 1
+  
+  # Query settings
+  query_timeout: 30  # seconds
+  max_rows: 1000
+  
+  # Security settings
+  read_only: false  # Set to true to disable DDL/DML operations
+
+# Server Configuration
+server:
+  name: oracle-mcp-server
+  version: 0.1.0
+  
+# Tool Configuration
+tools:
+  # Enable/disable specific tools
+  enabled:
+    - query_database
+    - describe_table
+    - list_tables
+    - list_schemas
+    - execute_procedure
+    - get_table_stats
+  
+  # Tool-specific settings
+  query_database:
+    max_execution_time: 30  # seconds
+    explain_plan: false  # Include explain plan in results
+  
+  describe_table:
+    include_indexes: true
+    include_constraints: true
+  
+  list_tables:
+    include_system_tables: false
+  
+# Logging Configuration
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
